@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import Seo from "../utils/Seo";
 import customer from "../../api/customer";
 import { staticPageMeta } from "../../seo/siteConfig";
+import { track } from "../../utils/tracking";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -105,6 +106,7 @@ function CustomerPanel() {
       setRegistered(true);
       setShowPopup(true);
       toast.success("You're registered with Morselv.");
+      track("registration");
     } catch (error) {
       toast.error(
         errorMessage(error, "We couldn't complete your registration. Please try again.")

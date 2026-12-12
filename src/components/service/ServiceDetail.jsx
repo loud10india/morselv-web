@@ -8,6 +8,7 @@ import providers from "../../api/providers";
 import subCategoryApi from "../../api/subCategory";
 import Seo from "../utils/Seo";
 import { prerenderedHtml } from "../../utils/prerendered";
+import { track } from "../../utils/tracking";
 import Breadcrumbs from "../utils/Breadcrumbs";
 import useMediaQuery, { minWidth } from "../../hooks/useMediaQuery";
 import {
@@ -79,6 +80,13 @@ const ServiceDetail = () => {
       active = false;
     };
   }, [providerID, attempt]);
+
+  // Audience/conversion tracking: which provider was viewed.
+  useEffect(() => {
+    if (status === "ready" && dataSet.ID) {
+      track("view_content", { type: "provider", id: dataSet.ID, name: dataSet.Name, category: dataSet.SubCategory });
+    }
+  }, [status, dataSet.ID, dataSet.Name, dataSet.SubCategory]);
 
   // The published sub-categories keep the breadcrumb from linking to a listing
   // that does not exist (see providerMeta). The page does not wait for them:

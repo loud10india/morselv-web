@@ -25,6 +25,7 @@ const DealDetail = lazy(() => import("./components/deals/DealDetail"));
 const ServiceListing = lazy(() => import("./components/service/ServiceListing"));
 const ServiceDetail = lazy(() => import("./components/service/ServiceDetail"));
 import ScrollToTop from "./components/ScrollToTop";
+import RouteTracker from "./components/RouteTracker";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 function App() {
@@ -32,6 +33,7 @@ function App() {
     <>
       <Router>
         <ScrollToTop />
+        <RouteTracker />
         <Routes>
           {/* Layout wrapper */}
           <Route path="/" element={<Layout />}>
