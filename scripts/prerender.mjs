@@ -49,6 +49,7 @@ import {
   providerPath,
   relatedByOrder,
   staticPageMeta,
+  videosPageSchema,
 } from "../src/seo/core.js";
 import { FAQS } from "../src/content/faqs.js";
 
@@ -245,6 +246,14 @@ function staticPages(categories) {
     }
     if (path === "/faq") {
       main += FAQS.map((f) => `<h2>${esc(f.question)}</h2><p>${esc(f.answer)}</p>`).join("");
+    }
+    if (path === "/videos") {
+      // An empty video page is thin: keep it out of the index until there are videos.
+      meta.noindex = homeVideos.length === 0;
+      if (homeVideos.length) {
+        main += list(homeVideos.map((v) => esc(v.title)));
+        meta.schema = videosPageSchema(homeVideos, SITE_URL);
+      }
     }
     addPage(meta, main, { group: "pages", route: path });
   }
@@ -444,6 +453,7 @@ const ROUTE_MODULES = {
   "/AboutUS": "src/components/home/Aboutus.jsx",
   "/HelpAndSupport": "src/components/home/HelpandSupport.jsx",
   "/faq": "src/components/home/Faq.jsx",
+  "/videos": "src/components/videos/VideosPage.jsx",
   "/PrivacyPolicy": "src/components/home/PrivacyPolicy.jsx",
   "/TermsAndConditions": "src/components/home/TermsandConditions.jsx",
   "/customer-panel": "src/components/home/CustomerPanel.jsx",
@@ -487,6 +497,17 @@ async function readRouteChunks() {
 /* ------------------------------------------------------------------ main */
 
 let homePreloads = [];
+// Live videos for /videos (and the home strip). Optional: an API without the
+// endpoint (or a failure) just leaves them out of the pre-rendered page.
+let homeVideos = [];
+async function loadVideos() {
+  try {
+    return rows(await getJSON("/videos"));
+  } catch (err) {
+    log("videos unavailable:", err.message);
+    return [];
+  }
+}
 let publishedSubCategories;
 
 async function heroPreloads() {
@@ -543,6 +564,7 @@ async function main() {
     }
   }
 
+  if (API) homeVideos = await loadVideos();
   staticPages(categories);
 
   if (catalogue) {

@@ -382,6 +382,13 @@ export const STATIC_PAGES = {
     h1: "Frequently asked questions",
     crumb: "FAQs",
   },
+  "/videos": {
+    title: "Videos",
+    description:
+      "Watch Morselv videos: salons, spas, wellness studios and experiences from the businesses on Morselv.",
+    h1: "Morselv Videos",
+    crumb: "Videos",
+  },
   "/PrivacyPolicy": {
     title: "Privacy Policy",
     description:
@@ -405,6 +412,34 @@ export const STATIC_PAGES = {
     crumb: "Customer Panel",
     noindex: true,
   },
+};
+
+/**
+ * /videos: breadcrumbs plus a VideoObject per video Google can show (it
+ * needs a name, a thumbnail and an upload date, so videos without a poster
+ * are left out). Shared by the pre-render and the page.
+ */
+export const videosPageSchema = (videos = [], siteUrl = DEFAULT_SITE_URL) => {
+  const crumbs = [HOME_CRUMB, { name: "Videos", path: "/videos" }];
+  const items = videos
+    .filter((v) => v?.posterURL && v?.createdAt && cleanText(v.title))
+    .map((v, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: compact({
+        "@type": "VideoObject",
+        name: cleanText(v.title),
+        description: cleanText(v.title),
+        thumbnailUrl: v.posterURL,
+        uploadDate: new Date(v.createdAt).toISOString(),
+        contentUrl: v.videoURL,
+        duration: Number.isFinite(v.durationSec) && v.durationSec > 0 ? `PT${Math.round(v.durationSec)}S` : undefined,
+      }),
+    }));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [breadcrumbList(crumbs, siteUrl), ...(items.length ? [{ "@type": "ItemList", itemListElement: items }] : [])],
+  };
 };
 
 /** Head values for a fixed page, including its breadcrumb schema. */

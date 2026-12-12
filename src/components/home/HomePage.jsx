@@ -3,6 +3,7 @@ import Home from "./Home";
 import SecondSection from "./SecondSection";
 import PartnerSection from "./PartnerSection";
 import GallerySection from "./GallerySection";
+import VideoStrip from "./VideoStrip";
 import Service from "./Service";
 import Deals from "./Deals";
 import Popular from "./Popular";
@@ -65,6 +66,7 @@ function HomePage() {
         <div className="bg-[#fbfbfb]">
           <PartnerSection />
         </div>
+        <VideoStrip />
         <GallerySection />
         <div ref={dealsRef}>
           <Deals />

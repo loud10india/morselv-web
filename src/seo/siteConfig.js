@@ -36,6 +36,7 @@ export const absoluteUrl = (path = "/") => core.absoluteUrl(path, SITE_URL);
 export const organizationSchema = () => core.organizationSchema(SITE_URL);
 export const breadcrumbSchema = (crumbs = []) => core.breadcrumbSchema(crumbs, SITE_URL);
 export const faqSchema = (faqs) => core.faqSchema(faqs);
+export const videosPageSchema = (videos) => core.videosPageSchema(videos, SITE_URL);
 export const staticPageMeta = (path) => core.staticPageMeta(path, SITE_URL);
 export const providerMeta = (provider, extra = {}) =>
   core.providerMeta(provider, { ...extra, siteUrl: SITE_URL });

@@ -18,6 +18,7 @@ const CustomerPanel = lazy(() => import("./components/home/CustomerPanel"));
 const JobOpportunities = lazy(() => import("./components/home/JobOpportunities"));
 const HelpAndSupport = lazy(() => import("./components/home/HelpandSupport"));
 const Faq = lazy(() => import("./components/home/Faq"));
+const VideosPage = lazy(() => import("./components/videos/VideosPage"));
 const PrivacyPolicy = lazy(() => import("./components/home/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./components/home/TermsandConditions"));
 const DealDetail = lazy(() => import("./components/deals/DealDetail"));
@@ -50,6 +51,7 @@ function App() {
             <Route path="job-opportunities" element={<JobOpportunities />} />
             <Route path="HelpAndSupport" element={<HelpAndSupport />} />
             <Route path="faq" element={<Faq />} />
+            <Route path="videos" element={<VideosPage />} />
             <Route path="PrivacyPolicy" element={<PrivacyPolicy />} />
             <Route path="TermsAndConditions" element={<TermsAndConditions />} />
             {/* <Route path="service" element={<ServiceListing />} />
