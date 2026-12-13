@@ -8,7 +8,7 @@ const STRIP = 16;
 const STEP_MS = 3000;
 
 /**
- * Home page video strip, above Moments at Morselv: up to 16 videos in a row
+ * Home page video strip, above Featured Category: up to 16 videos in a row
  * that scrolls by itself (one tile every few seconds, looping) and can also be
  * swiped or scrolled by hand. Hovering, focusing or touching pauses it.
  * Renders nothing until there is at least one live video.
@@ -56,7 +56,7 @@ function VideoStrip() {
             id="videos-heading"
             className="sm:text-xl md:text-2xl lg:text-4xl font-bold text-black tracking-wider whitespace-nowrap"
           >
-            MORSELV VIDEOS
+            SPOTLIGHT CATEGORY
           </h2>
           <div className="flex-1 mx-4 h-[2px] bg-black" />
           <Link to="/videos" className="whitespace-nowrap font-montserrat text-sm md:text-base font-semibold text-black hover:underline">

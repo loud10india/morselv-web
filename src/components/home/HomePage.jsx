@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import Home from "./Home";
 import SecondSection from "./SecondSection";
-import PartnerSection from "./PartnerSection";
 import GallerySection from "./GallerySection";
 import VideoStrip from "./VideoStrip";
 import Service from "./Service";
@@ -62,9 +61,6 @@ function HomePage() {
       <>
         <div>
           <SecondSection />
-        </div>
-        <div className="bg-[#fbfbfb]">
-          <PartnerSection />
         </div>
         <VideoStrip />
         <GallerySection />

@@ -233,7 +233,7 @@ function GallerySection() {
             id="gallery-heading"
             className="sm:text-xl md:text-2xl lg:text-4xl font-bold text-black tracking-wider whitespace-nowrap"
           >
-            MOMENTS AT MORSELV
+            FEATURED CATEGORY
           </h2>
           <div className="flex-1 mx-4 h-[2px] bg-black" />
         </div>
