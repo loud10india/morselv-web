@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import businessEnquiry from "../../api/businessEnquiry";
 import category from "../../api/category";
-import { track } from "../../utils/tracking";
 
 // Mirrors the categories rendered on the home page. Used when the category
 // API is unreachable so the form still submits instead of dead-ending.
@@ -159,7 +158,6 @@ function ListYourBusinessForm() {
       setValues(EMPTY);
       setTouched({});
       toast.success("Thanks! Our team will get in touch with you shortly.");
-      track("business_enquiry", { category: values.category });
     } catch (error) {
       // api.js rethrows the server message as a string; network failures arrive
       // as an Error with no response body.

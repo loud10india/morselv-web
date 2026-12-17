@@ -4,7 +4,6 @@ import HeaderSection from "./HeaderSection";
 import PartnerSection from "../home/PartnerSection";
 import Seo from "../utils/Seo";
 import { prerenderedHtml } from "../../utils/prerendered";
-import { track } from "../../utils/tracking";
 import Breadcrumbs from "../utils/Breadcrumbs";
 import deals from "../../api/deals";
 import { dealMeta } from "../../seo/siteConfig";
@@ -51,13 +50,6 @@ const DealDetail = () => {
     () => (status === "ready" ? dealMeta(deal, dealID) : null),
     [status, deal, dealID]
   );
-
-  // Audience/conversion tracking: which deal was viewed.
-  useEffect(() => {
-    if (status === "ready" && deal) {
-      track("view_content", { type: "deal", id: dealID, name: deal.DealName, category: deal.SubCatName });
-    }
-  }, [status, deal, dealID]);
 
   // One URL per deal: any other slug, letter case or trailing slash
   // redirects to the canonical path.

@@ -3,7 +3,6 @@ import { toast } from "react-toastify";
 import Seo from "../utils/Seo";
 import { staticPageMeta } from "../../seo/siteConfig";
 import jobsApi from "../../api/jobs";
-import { track } from "../../utils/tracking";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_CV_BYTES = 5 * 1024 * 1024;
@@ -126,7 +125,6 @@ function JobOpportunities() {
       setOpeningID("");
       if (fileRef.current) fileRef.current.value = "";
       toast.success("Thanks! Your CV has been submitted.");
-      track("job_application", openingID ? { type: "job", id: openingID } : {});
     } catch (err) {
       toast.error(
         typeof err === "string" && err
