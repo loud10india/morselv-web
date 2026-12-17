@@ -3,7 +3,6 @@ import Home from "./Home";
 import SecondSection from "./SecondSection";
 import GallerySection from "./GallerySection";
 import VideoStrip from "./VideoStrip";
-import { SelectedDeals, SelectedServices } from "./SelectedSections";
 import Service from "./Service";
 import Deals from "./Deals";
 import Popular from "./Popular";
@@ -65,8 +64,6 @@ function HomePage() {
         </div>
         <VideoStrip />
         <GallerySection />
-        <SelectedDeals />
-        <SelectedServices />
         <div ref={dealsRef}>
           <Deals />
         </div>
