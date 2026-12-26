@@ -4,6 +4,7 @@ import { useLoc } from "../context/LocationContext";
 import providers from "../../api/providers";
 import { useNavigate } from "react-router-dom";
 import { toSlug } from "../../seo/siteConfig";
+import { track } from "../../utils/tracking";
 
 // Popular services
 const popularSearches = [
@@ -300,13 +301,15 @@ function SearchBar() {
                 {searchOptions.subCategory.map((item, idx) => (
                   <span
                     key={idx}
-                    onClick={() =>
+                    onClick={() => {
+                      // Record the selected public catalogue category, never raw user input.
+                      track("search", { search_term: item.NAME, name: item.NAME });
                       naviagte(
                         `/service/${item.CategoryID}-${toSlug(
                           item.CategoryName
                         )}/${item.ID}-${toSlug(item.NAME)}`
-                      )
-                    }
+                      );
+                    }}
                     className="bg-gray-100 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-gray-200"
                   >
                     {item.NAME}

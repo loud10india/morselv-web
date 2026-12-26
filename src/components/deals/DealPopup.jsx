@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import leads from "../../api/leads";
 import { toast } from "react-toastify";
+import { track } from "../../utils/tracking";
 
 const DealPopup = ({ isOpen, onClose, dealID, serviceID, providerID }) => {
   const [formData, setFormData] = useState({
@@ -98,6 +99,8 @@ const DealPopup = ({ isOpen, onClose, dealID, serviceID, providerID }) => {
 
       if (res.success) {
         toast.success("✅ Details submitted successfully!");
+        // Conversion: an enquiry about a deal or a provider (no personal data sent).
+        track("lead", Number(dealID) > 0 ? { type: "deal", id: dealID } : Number(providerID) > 0 ? { type: "provider", id: providerID } : { type: "service", id: serviceID });
         setIsSubmitted(true);
 
         // Wait 3 seconds before closing to show thank you message
