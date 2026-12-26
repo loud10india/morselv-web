@@ -242,6 +242,13 @@ function staticPages(categories) {
       main += `<h2>Browse by category</h2>${list(
         categories.map((c) => link(listingPath("service", { ID: c.ID, Name: c.label }), c.label))
       )}<p>${link("/service", "All services")} · ${link("/deals", "Deals around you")}</p>`;
+      // The admin-picked home sections, as plain links (see SelectedSections.jsx).
+      if (featuredHome.deals.length) {
+        main += `<h2>Selected deals</h2>${list(featuredHome.deals.map(dealLine))}`;
+      }
+      if (featuredHome.providers.length) {
+        main += `<h2>Selected services</h2>${list(featuredHome.providers.map(providerLine))}`;
+      }
       meta.preload = homePreloads;
     }
     if (path === "/faq") {
@@ -497,8 +504,10 @@ async function readRouteChunks() {
 /* ------------------------------------------------------------------ main */
 
 let homePreloads = [];
-// Live videos for /videos (and the home strip). Optional: an API without the
-// endpoint (or a failure) just leaves them out of the pre-rendered page.
+// Home page "Selected Deals" / "Selected Services". Optional: an API without
+// the endpoint (or a failure) just leaves them out of the pre-rendered page.
+let featuredHome = { deals: [], providers: [] };
+// Live videos for /videos (and the home strip). Optional, like the sections.
 let homeVideos = [];
 async function loadVideos() {
   try {
@@ -507,6 +516,19 @@ async function loadVideos() {
     log("videos unavailable:", err.message);
     return [];
   }
+}
+
+async function loadFeatured() {
+  const one = async (section) => {
+    try {
+      return rows(await getJSON(`/featured/${section}`));
+    } catch (err) {
+      log(`featured ${section} unavailable:`, err.message);
+      return [];
+    }
+  };
+  const [deals, providers] = await Promise.all([one("deals"), one("providers")]);
+  return { deals, providers };
 }
 let publishedSubCategories;
 
@@ -564,6 +586,7 @@ async function main() {
     }
   }
 
+  if (API) featuredHome = await loadFeatured();
   if (API) homeVideos = await loadVideos();
   staticPages(categories);
 
